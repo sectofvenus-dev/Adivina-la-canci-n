@@ -1,36 +1,257 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Adivina la canción</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adivina la canción</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at top,#22283a,#10131a 55%);color:#fff;min-height:100vh}main{max-width:1200px;margin:auto;padding:14px}h1{font-size:clamp(28px,6vw,48px);margin:4px 0}.muted{color:#aeb6c5}.panel{background:#191f2aee;border:1px solid #303747;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 10px 35px #0004}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:13px;padding:12px 16px;font-weight:900;background:#303747;color:#fff;cursor:pointer;touch-action:manipulation}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:#7657ff}.input{padding:12px;border-radius:12px;border:1px solid #444c5d;background:#0d1117;color:#fff;font-size:16px}.hidden{display:none!important}.center{text-align:center}.roomcode{font-size:clamp(34px,9vw,58px);font-weight:1000;letter-spacing:6px}.qr{width:min(320px,78vw);height:auto;min-height:100px;background:#fff;padding:8px;border-radius:16px;display:block;margin:12px auto}.qr.hiddenqr{display:none}.qrError{color:#ffb4b4;min-height:22px}.teams{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.team{border:0;border-radius:16px;padding:13px;min-height:105px;color:#fff;text-align:left;font-weight:900;cursor:default;touch-action:manipulation;position:relative}.team.selected{outline:4px solid #fff;outline-offset:-4px}.team .n{font-size:clamp(15px,2.5vw,21px);line-height:1.15}.team .p{font-size:23px;margin-top:14px}.team .online{position:absolute;right:10px;top:10px;font-size:12px}.timer{font-size:56px;line-height:1;font-weight:1000;text-align:center}.status{text-align:center;min-height:28px;margin:8px}.connection{display:inline-flex;align-items:center;gap:7px;font-weight:800;padding:7px 11px;border-radius:999px;background:#262d39}.dot{width:10px;height:10px;border-radius:50%;background:#f59e0b}.online .dot{background:#22c55e}.offline .dot{background:#ef4444}.reconnecting .dot{background:#f59e0b}.buzz{font-size:clamp(26px,7vw,42px);width:100%;padding:30px 14px}.pickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pick{padding:18px 10px;border:0;border-radius:16px;color:#fff;font-weight:950;font-size:18px;cursor:pointer}.editgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px}.edit{display:flex;gap:8px;align-items:center;margin:4px 0}.edit input{flex:1;min-width:0;background:#0d1117;color:#fff;border:1px solid #444c5d;border-radius:10px;padding:10px}.small{font-size:13px}.noTap{user-select:none;-webkit-user-select:none}
-@media(max-width:850px){.teams{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){main{padding:10px}.teams{grid-template-columns:repeat(2,1fr);gap:8px}.team{min-height:102px}.pickgrid{grid-template-columns:repeat(2,1fr)}.editgrid{grid-template-columns:1fr}.row .btn{flex:1}.qr{width:min(270px,78vw)}}
-</style></head><body><main>
-<header><h1>🎵 Adivina la canción</h1><p class="muted">Primero en tocar = primero en responder. Reconexión automática.</p></header>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at top,#252b3e,#10131a 58%);color:#fff;min-height:100vh}
+main{max-width:1200px;margin:auto;padding:14px}
+h1{font-size:clamp(28px,6vw,48px);margin:4px 0}
+h2{margin-top:6px}
+.muted{color:#aeb6c5}.small{font-size:13px}.panel{background:#191f2aee;border:1px solid #303747;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 10px 35px #0004}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:13px;padding:12px 16px;font-weight:900;background:#303747;color:#fff;cursor:pointer;touch-action:manipulation}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:#7657ff}.danger{background:#9b2941}.input{padding:12px;border-radius:12px;border:1px solid #444c5d;background:#0d1117;color:#fff;font-size:16px}.hidden{display:none!important}.center{text-align:center}.roomcode{font-size:clamp(34px,9vw,58px);font-weight:1000;letter-spacing:6px}.qr{width:min(320px,78vw);height:auto;min-height:100px;background:#fff;padding:8px;border-radius:16px;display:block;margin:12px auto}.qr.hiddenqr{display:none}.qrError{color:#ffb4b4;min-height:22px}.teams{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.team{border:0;border-radius:16px;padding:13px;min-height:105px;color:#fff;text-align:left;font-weight:900;cursor:default;position:relative;overflow:hidden}.team.selected{outline:4px solid #fff;outline-offset:-4px}.team .n{font-size:clamp(15px,2.5vw,21px);line-height:1.15;padding-right:26px}.team .p{font-size:23px;margin-top:14px}.team .online{position:absolute;right:10px;top:10px;font-size:12px}.team.off{filter:saturate(.55);opacity:.66}.timer{font-size:56px;line-height:1;font-weight:1000;text-align:center}.status{text-align:center;min-height:28px;margin:8px}.connection{display:inline-flex;align-items:center;gap:7px;font-weight:800;padding:7px 11px;border-radius:999px;background:#262d39}.dot{width:10px;height:10px;border-radius:50%;background:#f59e0b}.online .dot{background:#22c55e}.offline .dot{background:#ef4444}.reconnecting .dot{background:#f59e0b}.buzz{font-size:clamp(26px,7vw,42px);width:100%;padding:30px 14px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.buzz:disabled{opacity:.55}.pickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.pick{padding:18px 10px;border:0;border-radius:16px;color:#fff;font-weight:950;font-size:18px;cursor:pointer;touch-action:manipulation}.editgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px}.edit{display:flex;gap:8px;align-items:center;margin:4px 0}.edit input{flex:1;min-width:0;background:#0d1117;color:#fff;border:1px solid #444c5d;border-radius:10px;padding:10px}.hero{padding:22px}.hero .btn{min-width:210px}.countBig{font-size:34px;font-weight:1000}.lobbyBadge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#242b38;font-weight:900}.notice{padding:12px 14px;border-radius:14px;background:#202737;border:1px solid #343d51}.dangerText{color:#ffb4b4}.noPointer{pointer-events:none}
+@media(max-width:850px){.teams{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){main{padding:10px}.teams{grid-template-columns:repeat(2,1fr);gap:8px}.team{min-height:102px}.pickgrid{grid-template-columns:repeat(2,1fr)}.editgrid{grid-template-columns:1fr}.row .btn{flex:1}.qr{width:min(270px,78vw)}.hero .btn{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>🎵 Adivina la canción</h1>
+  <p class="muted">Primero en tocar = primero en responder. Hasta 30 equipos y reconexión automática.</p>
+</header>
 <div id="conn" class="connection"><span class="dot"></span><span id="connText">Desconectado</span></div>
-<section id="home" class="panel"><h2>Crear una sala</h2><div class="row"><input id="count" class="input" type="number" min="2" max="30" value="8"><button id="create" class="btn primary">Crear sala</button></div><p class="muted small">Hasta 30 equipos por sala.</p><hr><h2>Entrar a una sala</h2><div class="row"><input id="code" class="input" maxlength="4" placeholder="CÓDIGO"><button id="find" class="btn">Continuar</button></div><div id="teamPick" class="hidden"></div></section>
-<section id="host" class="hidden"><div class="panel center"><div class="muted">CÓDIGO</div><div id="roomcode" class="roomcode"></div><img id="qr" class="qr" alt="QR de la sala"><div id="qrError" class="qrError"></div><p class="muted">Escaneen el QR o ingresen el código. El QR lleva directamente a esta sala.</p></div><div class="panel"><div id="timer" class="timer">—</div><div id="status" class="status">Esperando...</div><div class="row"><button id="new" class="btn primary">🎶 Nueva canción</button><button id="correct" class="btn" disabled>✅ Correcta</button><button id="wrong" class="btn" disabled>❌ Incorrecta</button><button id="unlock" class="btn" disabled>🔓 Desbloquear</button></div></div><div class="panel"><h2>Marcador</h2><p class="muted small">Los cuadros del marcador no son botones. Solo el botón grande del celular puede hacer que un equipo toque.</p><div id="hostTeams" class="teams"></div><details style="margin-top:14px"><summary>⚙️ Editar nombres</summary><div id="edits" class="editgrid"></div></details></div></section>
-<section id="player" class="hidden"><div class="panel center"><div class="muted">SALA</div><div id="pcode" class="roomcode"></div><h2 id="myteam"></h2><button id="buzz" class="btn primary buzz noTap">🔴 ¡TOCAR!</button><p id="pstatus" class="muted"></p></div><div class="panel"><h2>Marcador</h2><p class="muted small">El marcador es solo informativo; tocar esos cuadros no activa el turno.</p><div id="playerTeams" class="teams"></div></div></section>
+
+<section id="home" class="panel hero">
+  <h2>¿Qué querés hacer?</h2>
+  <div class="row" style="margin:16px 0">
+    <button id="create" class="btn primary">🆕 Crear nueva partida</button>
+    <button id="joinMode" class="btn">📱 Entrar a una partida</button>
+  </div>
+  <div id="joinBox" class="hidden panel" style="margin:12px 0 0">
+    <h3>Entrar a una partida</h3>
+    <div class="row">
+      <input id="code" class="input" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters">
+      <button id="find" class="btn primary">Continuar</button>
+    </div>
+    <p class="muted small">También podés escanear el QR que muestra el organizador.</p>
+  </div>
+  <div id="teamPick" class="hidden"></div>
+</section>
+
+<section id="host" class="hidden">
+  <div class="panel center">
+    <div class="muted">CÓDIGO DE LA NUEVA PARTIDA</div>
+    <div id="roomcode" class="roomcode"></div>
+    <img id="qr" class="qr" alt="QR para entrar a la partida">
+    <div id="qrError" class="qrError"></div>
+    <p class="muted">Escaneen el QR o ingresen el código. Cada nueva partida genera un código y QR nuevos.</p>
+    <div class="lobbyBadge">👥 <span id="connectedCount">0</span>/<span id="totalCount">0</span> equipos conectados</div>
+  </div>
+
+  <div class="panel">
+    <h2>👥 Sala de espera</h2>
+    <p id="lobbyText" class="muted">Esperando que se conecten los equipos…</p>
+    <div id="hostLobby" class="teams"></div>
+  </div>
+
+  <div class="panel">
+    <div id="timer" class="timer">—</div>
+    <div id="status" class="status">Esperando equipos…</div>
+    <div class="row">
+      <button id="new" class="btn primary">🎶 Nueva canción</button>
+      <button id="correct" class="btn" disabled>✅ Correcta</button>
+      <button id="wrong" class="btn" disabled>❌ Incorrecta</button>
+      <button id="unlock" class="btn" disabled>🔓 Desbloquear</button>
+      <button id="newMatch" class="btn danger">🆕 Nueva partida</button>
+    </div>
+    <p class="muted small">“Nueva canción” mantiene equipos y puntos. “Nueva partida” crea otra sala, con nuevo código/QR y marcador en cero.</p>
+  </div>
+
+  <div class="panel">
+    <h2>🏆 Marcador</h2>
+    <p class="muted small">Los cuadros del marcador no son botones. Solo el botón grande del celular puede activar un toque.</p>
+    <div id="hostTeams" class="teams"></div>
+    <details style="margin-top:14px">
+      <summary>⚙️ Editar nombres de equipos</summary>
+      <div id="edits" class="editgrid"></div>
+    </details>
+  </div>
+</section>
+
+<section id="player" class="hidden">
+  <div class="panel center">
+    <div class="muted">SALA</div>
+    <div id="pcode" class="roomcode"></div>
+    <h2 id="myteam"></h2>
+    <button id="buzz" type="button" class="btn primary buzz">🔴 ¡TOCAR!</button>
+    <p id="pstatus" class="muted"></p>
+  </div>
+  <div class="panel">
+    <h2>🏆 Marcador</h2>
+    <p class="muted small">Solo informativo. Estos cuadros no reciben toques ni pueden activar el turno.</p>
+    <div id="playerTeams" class="teams"></div>
+  </div>
+</section>
 </main>
-<script src="/socket.io/socket.io.js"></script><script>
-const socket=io({autoConnect:true,reconnection:true,reconnectionAttempts:Infinity,reconnectionDelay:500,reconnectionDelayMax:5000,randomizationFactor:.25,timeout:10000,transports:['websocket','polling']});
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io({
+  autoConnect:true,
+  reconnection:true,
+  reconnectionAttempts:Infinity,
+  reconnectionDelay:500,
+  reconnectionDelayMax:5000,
+  randomizationFactor:.25,
+  timeout:10000,
+  transports:['websocket','polling']
+});
 let role=null,state=null,teamId=null,sessionToken=null,roomCode=null;
-const $=id=>document.getElementById(id);const STORAGE='adivinaCancionSessionV3';
-function saveSession(){if(role&&sessionToken&&roomCode)localStorage.setItem(STORAGE,JSON.stringify({role,token:sessionToken,roomCode,teamId}))}
+const $=id=>document.getElementById(id);
+const STORAGE='adivinaCancionSessionV4';
+
+function saveSession(){
+  if(role&&sessionToken&&roomCode)localStorage.setItem(STORAGE,JSON.stringify({role,token:sessionToken,roomCode,teamId}));
+}
 function loadSession(){try{return JSON.parse(localStorage.getItem(STORAGE)||'null')}catch{return null}}
-function clearSession(){localStorage.removeItem(STORAGE);role=null;sessionToken=null;roomCode=null;teamId=null}
+function clearSession(){localStorage.removeItem(STORAGE);role=null;sessionToken=null;roomCode=null;teamId=null;state=null}
 function show(id){['home','host','player'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 function connStatus(kind,text){$('conn').className='connection '+kind;$('connText').textContent=text}
-function renderTeams(el){el.innerHTML='';state.teams.forEach(t=>{const d=document.createElement('div');d.className='team'+(state.selected===t.id?' selected':'');d.style.background=t.color;d.innerHTML=`<div class="n">${escapeHtml(t.name)}</div><div class="p">${t.points} pts</div><span class="online">${t.connected?'🟢':'⚪'}</span>`;el.appendChild(d)})}
-function renderEdits(){const e=$('edits');e.innerHTML='';state.teams.forEach(t=>{const row=document.createElement('label');row.className='edit';row.innerHTML=`<span style="color:${t.color};font-size:22px">●</span><input maxlength="24" value="${escapeAttr(t.name)}" aria-label="Nombre de ${escapeAttr(t.name)}">`;row.querySelector('input').addEventListener('change',ev=>socket.emit('rename',{teamId:t.id,name:ev.target.value}));e.appendChild(row)})}
-function render(){if(!state)return;$('timer').textContent=state.selected===null?'—':state.timer;$('status').textContent=state.message||'Esperando...';if(role==='host'){renderTeams($('hostTeams'));renderEdits();const has=state.selected!==null;$('correct').disabled=!has;$('wrong').disabled=!has;$('unlock').disabled=!has}else{renderTeams($('playerTeams'));const me=state.teams.find(t=>t.id===teamId);$('myteam').textContent=me?me.name:'';$('pstatus').textContent=state.selected===null?'¡Listos! Usá el botón grande cuando sepas.':state.selected===teamId?'🏆 ¡Te toca responder!':'⛔ Otro equipo fue primero.';$('buzz').disabled=state.locked||!socket.connected}}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}function escapeAttr(s){return escapeHtml(s)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function escapeAttr(s){return escapeHtml(s)}
+
+function renderLobby(el){
+  if(!state)return;
+  el.innerHTML='';
+  state.teams.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='team '+(t.connected?'':'off');
+    d.style.background=t.color;
+    d.innerHTML=`<div class="n">${escapeHtml(t.name)}</div><div class="p">${t.connected?'🟢 Conectado':'⚪ Esperando'}</div><span class="online">${t.connected?'●':'○'}</span>`;
+    el.appendChild(d);
+  });
+}
+function renderTeams(el){
+  if(!state)return;
+  el.innerHTML='';
+  state.teams.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='team '+(state.selected===t.id?'selected ':'')+(t.connected?'':'off');
+    d.style.background=t.color;
+    d.innerHTML=`<div class="n">${escapeHtml(t.name)}</div><div class="p">${t.points} pts</div><span class="online">${t.connected?'🟢':'⚪'}</span>`;
+    el.appendChild(d);
+  });
+}
+function renderEdits(){
+  if(!state)return;
+  const e=$('edits');e.innerHTML='';
+  state.teams.forEach(t=>{
+    const row=document.createElement('label');row.className='edit';
+    row.innerHTML=`<span style="color:${t.color};font-size:22px">●</span><input maxlength="24" value="${escapeAttr(t.name)}" aria-label="Nombre de ${escapeAttr(t.name)}">`;
+    row.querySelector('input').addEventListener('change',ev=>socket.emit('rename',{teamId:t.id,name:ev.target.value}));
+    e.appendChild(row);
+  });
+}
+function render(){
+  if(!state)return;
+  if(role==='host'){
+    $('roomcode').textContent=state.code;
+    $('connectedCount').textContent=state.connectedCount;
+    $('totalCount').textContent=state.totalTeams;
+    $('lobbyText').textContent=state.connectedCount===0?'Esperando que se conecten los equipos…':`Ya se conectaron ${state.connectedCount} de ${state.totalTeams}.`;
+    $('timer').textContent=state.selected===null?'—':state.timer;
+    $('status').textContent=state.message||'Esperando…';
+    renderLobby($('hostLobby'));renderTeams($('hostTeams'));renderEdits();
+    const has=state.selected!==null;
+    $('correct').disabled=!has;$('wrong').disabled=!has;$('unlock').disabled=!has;
+  }else{
+    $('pcode').textContent=state.code;
+    renderTeams($('playerTeams'));
+    const me=state.teams.find(t=>t.id===teamId);
+    $('myteam').textContent=me?me.name:'';
+    $('pstatus').textContent=state.selected===null?'¡Listos! Usá el botón grande cuando sepas.':state.selected===teamId?'🏆 ¡Te toca responder!':'⛔ Otro equipo fue primero.';
+    $('buzz').disabled=state.locked||!socket.connected||!me?.connected;
+  }
+}
 function applyState(x){state=x;render()}
-function setQr(code){const img=$('qr'),err=$('qrError');err.textContent='';img.classList.remove('hiddenqr');img.src='/api/qr/'+encodeURIComponent(code)+'?v='+Date.now();img.onerror=()=>{img.classList.add('hiddenqr');err.textContent='⚠️ No se pudo cargar el QR. El código de arriba sigue funcionando.'}}
-function reconnectSession(){const saved=loadSession();if(saved&&socket.connected){role=saved.role;sessionToken=saved.token;roomCode=saved.roomCode;teamId=saved.teamId??null;socket.emit('resumeSession',{role,token:sessionToken,roomCode,teamId});connStatus('reconnecting','Recuperando partida…')}}
-socket.on('connect',()=>{connStatus('online','Conectado');reconnectSession();render()});socket.on('disconnect',()=>{connStatus('offline','Sin conexión · reconectando…');render()});socket.io.on('reconnect_attempt',()=>connStatus('reconnecting','Reconectando…'));socket.io.on('reconnect',()=>connStatus('online','Conectado'));socket.io.on('reconnect_error',()=>connStatus('reconnecting','Intentando reconectar…'));socket.on('connect_error',()=>connStatus('reconnecting','Intentando conectar…'));
-socket.on('sessionReady',x=>{role=x.role;state=x.state;roomCode=state.code;teamId=x.teamId??teamId;applyState(state);saveSession();show(role==='host'?'host':'player');if(role==='host'){$('roomcode').textContent=roomCode;setQr(roomCode)}});
-socket.on('roomCreated',x=>{role='host';state=x.state;roomCode=x.roomCode;sessionToken=x.token;teamId=null;saveSession();show('host');$('roomcode').textContent=roomCode;setQr(roomCode);render()});
-socket.on('playerToken',x=>{sessionToken=x.token;roomCode=x.roomCode;teamId=x.teamId;saveSession()});socket.on('state',applyState);socket.on('sessionError',msg=>{clearSession();show('home');alert(msg)});
-$('create').onclick=()=>{const n=Math.max(2,Math.min(30,Number($('count').value)||8));$('count').value=n;socket.emit('createRoom',{count:n})};$('new').onclick=()=>socket.emit('newRound');$('correct').onclick=()=>socket.emit('answer',{correct:true});$('wrong').onclick=()=>socket.emit('answer',{correct:false});$('unlock').onclick=()=>socket.emit('unlock');$('buzz').onclick=()=>{if(socket.connected&&!state?.locked)socket.emit('claim')};
-$('find').onclick=()=>{const c=$('code').value.toUpperCase().trim();if(c.length!==4)return alert('Ingresá el código de 4 caracteres.');fetch('/api/room/'+encodeURIComponent(c)).then(r=>r.json()).then(x=>{if(x.error)return alert(x.error);const box=$('teamPick');box.className='panel';box.innerHTML='<h3>Elegí tu equipo</h3><div class="pickgrid">'+x.teams.map(t=>`<button class="pick" style="background:${t.color}" data-id="${t.id}">${escapeHtml(t.name)}</button>`).join('')+'</div><p class="muted small">El marcador no se toca: el turno se activa únicamente con el botón grande.</p>';box.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{teamId=+b.dataset.id;role='player';roomCode=c;socket.emit('joinRoom',{code:c,teamId})})}).catch(()=>alert('No pudimos consultar la sala. Revisá tu conexión.'))};
-const fromUrl=new URLSearchParams(location.search).get('room');if(fromUrl){$('code').value=fromUrl.toUpperCase();setTimeout(()=>$('find').click(),250)}
-</script></body></html>
+function setQr(code){
+  const img=$('qr'),err=$('qrError');err.textContent='';img.classList.remove('hiddenqr');
+  img.src='/api/qr/'+encodeURIComponent(code)+'?v='+Date.now();
+  img.onerror=()=>{img.classList.add('hiddenqr');err.textContent='⚠️ No se pudo cargar el QR. El código de arriba sigue funcionando.'};
+}
+function reconnectSession(){
+  const saved=loadSession();
+  if(saved&&socket.connected){
+    role=saved.role;sessionToken=saved.token;roomCode=saved.roomCode;teamId=saved.teamId??null;
+    socket.emit('resumeSession',{role,token:sessionToken,roomCode,teamId});
+    connStatus('reconnecting','Recuperando partida…');
+  }
+}
+
+socket.on('connect',()=>{connStatus('online','Conectado');reconnectSession();render()});
+socket.on('disconnect',()=>{connStatus('offline','Sin conexión · reconectando…');render()});
+socket.io.on('reconnect_attempt',()=>connStatus('reconnecting','Reconectando…'));
+socket.io.on('reconnect',()=>connStatus('online','Conectado'));
+socket.io.on('reconnect_error',()=>connStatus('reconnecting','Intentando reconectar…'));
+socket.on('connect_error',()=>connStatus('reconnecting','Intentando conectar…'));
+
+socket.on('sessionReady',x=>{
+  role=x.role;state=x.state;roomCode=state.code;teamId=x.teamId??teamId;applyState(state);saveSession();
+  show(role==='host'?'host':'player');
+  if(role==='host')setQr(roomCode);
+});
+
+socket.on('roomCreated',x=>{
+  role='host';state=x.state;roomCode=x.roomCode;sessionToken=x.token;teamId=null;
+  saveSession();show('host');$('roomcode').textContent=roomCode;setQr(roomCode);render();
+});
+
+socket.on('playerToken',x=>{sessionToken=x.token;roomCode=x.roomCode;teamId=x.teamId;saveSession()});
+socket.on('state',applyState);
+socket.on('teamBusy',msg=>alert(msg));
+socket.on('roomClosed',msg=>{
+  clearSession();show('home');$('joinBox').classList.remove('hidden');$('teamPick').classList.add('hidden');
+  alert(msg||'La partida terminó.');
+});
+socket.on('sessionError',msg=>{clearSession();show('home');alert(msg)});
+
+$('create').onclick=()=>{
+  const count=8;
+  socket.emit('createRoom',{count});
+};
+$('joinMode').onclick=()=>{$('joinBox').classList.toggle('hidden');$('code').focus()};
+$('new').onclick=()=>socket.emit('newRound');
+$('correct').onclick=()=>socket.emit('answer',{correct:true});
+$('wrong').onclick=()=>socket.emit('answer',{correct:false});
+$('unlock').onclick=()=>socket.emit('unlock');
+$('newMatch').onclick=()=>{
+  if(!state)return;
+  const ok=confirm(`¿Crear una NUEVA partida?\n\nSe cerrará el código ${state.code}, se borrarán los puntos y se generará un nuevo código y QR.`);
+  if(ok)socket.emit('newMatch',{count:state.totalTeams});
+};
+
+$('buzz').addEventListener('click',ev=>{
+  ev.preventDefault();
+  if(socket.connected && state && !state.locked)socket.emit('claim');
+});
+
+$('find').onclick=()=>{
+  const c=$('code').value.toUpperCase().trim();
+  if(c.length!==4)return alert('Ingresá el código de 4 caracteres.');
+  fetch('/api/room/'+encodeURIComponent(c)).then(r=>r.json()).then(x=>{
+    if(x.error)return alert(x.error);
+    const box=$('teamPick');box.className='panel';
+    box.innerHTML='<h3>Elegí tu equipo</h3><div class="pickgrid">'+x.teams.map(t=>`<button type="button" class="pick" style="background:${t.color}" data-id="${t.id}" ${t.connected?'disabled':''}>${escapeHtml(t.name)}${t.connected?' · conectado':''}</button>`).join('')+'</div><p class="muted small">El marcador no se toca: el turno se activa únicamente con el botón grande.</p>';
+    box.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{
+      teamId=+b.dataset.id;role='player';roomCode=c;socket.emit('joinRoom',{code:c,teamId});
+    });
+  }).catch(()=>alert('No pudimos consultar la sala. Revisá tu conexión.'));
+};
+
+const fromUrl=new URLSearchParams(location.search).get('room');
+if(fromUrl){$('joinBox').classList.remove('hidden');$('code').value=fromUrl.toUpperCase();setTimeout(()=>$('find').click(),250)}
+</script>
+</body>
+</html>
