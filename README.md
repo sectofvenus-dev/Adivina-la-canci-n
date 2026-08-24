@@ -1,22 +1,24 @@
-[README.md](https://github.com/user-attachments/files/31338338/README.md)
-# Adivina la canción — Online v3
+[README.md](https://github.com/user-attachments/files/31387150/README.md)
+# Adivina la canción Online v4
 
-Versión reforzada para partidas con hasta **30 equipos**.
-
-## Correcciones principales
-- QR de sala restaurado mediante `/api/qr/:code`.
-- El marcador de los celulares **ya no es clickeable**. Solo el botón grande `¡TOCAR!` puede reclamar el turno.
-- Hasta 30 equipos, con colores automáticos.
-- Reconexión automática de Socket.IO.
-- Recuperación de sesión después de una desconexión.
-- El servidor decide atómicamente el primer toque de cada ronda.
-- Temporizador controlado por el servidor.
-- Indicador de conexión y estado de cada equipo en el marcador.
-- Endpoint `/health`.
+Juego online en tiempo real con salas, código, QR, hasta 30 equipos, reconexión automática y nueva partida.
 
 ## Render
-Build Command: `npm install`
-Start Command: `npm start`
-Health Check Path: `/health`
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Health Check Path: `/health`
 
-Si se quiere fijar la URL usada por el QR, definir `PUBLIC_URL` con la URL pública del servicio. Si no, el servidor usa automáticamente el host desde el que se solicita el QR.
+## Estructura
+- `server.js`
+- `package.json`
+- `public/index.html`
+
+## Novedades v4
+- Botón **Nueva partida**: cierra la sala anterior y genera código + QR nuevos.
+- **Nueva canción** mantiene equipos y puntajes.
+- Pantalla de espera con equipos conectados/desconectados.
+- Hasta 30 equipos.
+- QR servido desde `/api/qr/CODIGO`.
+- Reconexión automática y recuperación de sesión.
+- El servidor es la única autoridad para decidir quién tocó primero.
+- Los cuadros del marcador no son interactivos.
